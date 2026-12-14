@@ -1,0 +1,66 @@
+# Default (light) stack:   docker compose up -d
+# With dashboards:         docker compose --profile dashboards up -d
+# Run the pipeline once:   docker compose run --rm pipeline
+
+name: jpsp
+
+services:
+  bigtable:
+    image: gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators
+    command: gcloud beta emulators bigtable start --host-port=0.0.0.0:8086
+    ports: ["8086:8086"]
+    healthcheck:
+      test: ["CMD", "bash", "-c", "echo > /dev/tcp/localhost/8086"]
+      interval: 5s
+      retries: 20
+
+  elasticsearch:
+    image: elasticsearch:9.5.7
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    ports: ["9200:9200"]
+    volumes: ["es-data:/usr/share/elasticsearch/data"]
+    mem_limit: 1536m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health || exit 1"]
+      interval: 10s
+      retries: 30
+
+  api:
+    image: jpsp-app:latest
+    build: .
+    environment: &app-env
+      ELASTICSEARCH_URL: http://elasticsearch:9200
+      BIGTABLE_EMULATOR_HOST: bigtable:8086
+      BIGTABLE_PROJECT: local-project
+      BIGTABLE_INSTANCE: local-instance
+    ports: ["8000:8000"]
+    depends_on:
+      elasticsearch: {condition: service_healthy}
+
+  pipeline:
+    image: jpsp-app:latest
+    profiles: ["pipeline"]
+    command: ["python", "-m", "pipeline.run"]
+    environment: *app-env
+    volumes: ["./data:/app/data"]
+    depends_on:
+      bigtable: {condition: service_healthy}
+      elasticsearch: {condition: service_healthy}
+
+  kibana:
+    image: kibana:9.5.7
+    profiles: ["dashboards"]
+    environment:
+      ELASTICSEARCH_HOSTS: '["http://elasticsearch:9200"]'
+      TELEMETRY_OPTIN: "false"
+      XPACK_SECURITY_SHOWINSECURECLUSTERWARNING: "false"
+    ports: ["5601:5601"]
+    mem_limit: 1g
+    depends_on:
+      elasticsearch: {condition: service_healthy}
+
+volumes:
+  es-data:
