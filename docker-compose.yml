@@ -31,6 +31,7 @@ services:
   api:
     image: jpsp-app:latest
     build: .
+    pull_policy: build
     environment: &app-env
       ELASTICSEARCH_URL: http://elasticsearch:9200
       BIGTABLE_EMULATOR_HOST: bigtable:8086
@@ -42,6 +43,8 @@ services:
 
   pipeline:
     image: jpsp-app:latest
+    build: .
+    pull_policy: build
     profiles: ["pipeline"]
     command: ["python", "-m", "pipeline.run"]
     environment: *app-env

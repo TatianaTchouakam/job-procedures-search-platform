@@ -30,7 +30,7 @@ sheets, stores the raw data, and makes everything searchable through an API and 
 Requirements: Docker with Compose.
 
 ```bash
-docker compose up -d --build                 # 1. start Bigtable emulator, Elasticsearch and the API
+docker compose up -d                         # 1. start Bigtable emulator, Elasticsearch and the API
 docker compose run --rm pipeline             # 2. fetch, validate, store and index the public data
 open http://localhost:8000/docs              # 3. try the API
 ```
