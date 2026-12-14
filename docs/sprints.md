@@ -27,10 +27,11 @@ API, on a stack that starts with one Docker Compose command.
 - Bigtable emulator runs in Docker; row key and column families are documented in the code.
 - Elasticsearch index uses French and English analyzers, a synonym list and fuzzy matching.
 - `GET /search?q=...&city=...&category=...` returns highlighted hits; `GET /stats` returns counts.
-- `docker compose --profile light up` starts the minimum stack on a laptop.
+- `docker compose up -d` starts the light stack (Bigtable emulator, Elasticsearch, API, about 1.5 GB RAM);
+  `--profile dashboards` adds Kibana with an imported overview dashboard.
 - `pytest` passes locally and in GitHub Actions.
 
-**Demo:** ingest → Bigtable → index → search "devlopper berlin" through the API → Kibana dashboard.
+**Demo:** ingest → Bigtable → index → search "devlopper" through the API → Kibana dashboard.
 
 **Technical retrospective:** _to be completed at sprint review._
 
