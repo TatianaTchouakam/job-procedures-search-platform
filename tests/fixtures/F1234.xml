@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Publication xmlns:dc="http://purl.org/dc/elements/1.1/" ID="F1234" type="Fiche d'information">
+  <dc:title>Carte d'identité : demande et renouvellement</dc:title>
+  <dc:description>Hand-written test sample used only by the unit tests.</dc:description>
+  <dc:subject>Papiers - Citoyenneté</dc:subject>
+  <dc:date>modified 2026-11-02</dc:date>
+  <FilDAriane>
+    <Niveau ID="N19810">Papiers - Citoyenneté - Élections</Niveau>
+    <Niveau ID="N358">Carte d'identité</Niveau>
+  </FilDAriane>
+</Publication>
