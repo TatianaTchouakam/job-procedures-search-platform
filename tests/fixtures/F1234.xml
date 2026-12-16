@@ -5,6 +5,7 @@
   <dc:subject>Papiers - Citoyenneté</dc:subject>
   <dc:date>modified 2026-11-02</dc:date>
   <FilDAriane>
+    <Niveau ID="Particuliers">Accueil particuliers</Niveau>
     <Niveau ID="N19810">Papiers - Citoyenneté - Élections</Niveau>
     <Niveau ID="N358">Carte d'identité</Niveau>
   </FilDAriane>

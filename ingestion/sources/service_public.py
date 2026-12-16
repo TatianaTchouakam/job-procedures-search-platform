@@ -33,7 +33,12 @@ def parse_sheet(xml_bytes: bytes) -> dict | None:
     if root.tag != "Publication":
         return None
     sheet_id = root.get("ID", "")
-    breadcrumb = [n.text.strip() for n in root.iter("Niveau") if n.text and n.text.strip()]
+    # The breadcrumb starts with the site root ("Accueil particuliers"); the theme comes next.
+    breadcrumb = [
+        n.text.strip()
+        for n in root.iter("Niveau")
+        if n.text and n.text.strip() and not n.text.strip().lower().startswith("accueil")
+    ]
     modified = None
     for date in root.iter(f"{DC}date"):
         text = (date.text or "").strip()
