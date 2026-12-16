@@ -5,3 +5,4 @@ __pycache__/
 data/
 *.duckdb
 .env
+.DS_Store

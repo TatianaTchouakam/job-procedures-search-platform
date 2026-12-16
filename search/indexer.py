@@ -16,7 +16,9 @@ SPACE_RE = re.compile(r"\s+")
 
 
 def strip_html(value: str) -> str:
-    return SPACE_RE.sub(" ", html.unescape(TAG_RE.sub(" ", value or ""))).strip()
+    # Some sources send escaped HTML ("&lt;p&gt;"): unescape first, then remove the tags.
+    text = TAG_RE.sub(" ", html.unescape(value or ""))
+    return SPACE_RE.sub(" ", html.unescape(text)).strip()
 
 
 def to_search_document(doc_type: str, record: dict) -> dict:

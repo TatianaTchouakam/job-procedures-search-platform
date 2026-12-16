@@ -14,6 +14,10 @@ def test_strip_html_removes_tags_and_entities():
     assert strip_html("<p>SQL &amp; <b>Python</b></p>\n") == "SQL & Python"
 
 
+def test_strip_html_handles_escaped_html():
+    assert strip_html("&lt;h1&gt;&lt;strong&gt;Développeur&lt;/strong&gt;&lt;/h1&gt; &amp;amp; Java") == "Développeur & Java"
+
+
 def test_job_document_shape():
     doc = to_search_document("job", {
         "source": "arbeitnow", "source_id": "x", "title": "Dev", "company": "ACME",

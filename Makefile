@@ -1,4 +1,4 @@
-.PHONY: up up-full pipeline pipeline-sample dashboard test test-integration down
+.PHONY: up up-full pipeline pipeline-sample dashboard test test-integration reset down
 
 up:               ## Light stack: Bigtable emulator, Elasticsearch, API
 	docker compose up -d --build
@@ -20,6 +20,11 @@ test:             ## Unit tests
 
 test-integration: ## Tests against the running stack
 	pytest -m integration
+
+reset:            ## Empty Bigtable (in-memory emulator) and delete the search indices
+	docker compose restart bigtable
+	curl -fsS -X DELETE "http://localhost:9200/jobs,procedures?ignore_unavailable=true" > /dev/null
+	@echo "Storage and indices cleared. Run 'make pipeline' to reload."
 
 down:
 	docker compose --profile dashboards --profile pipeline down
